@@ -44,6 +44,10 @@ const NAV_ITEMS: NavItem[] = [
   { label: "White Papers", href: "/whitepapers" },
   { label: "Gravastar Project", href: "/the-gravastar-project" },
   { label: "FreeFlight", href: "https://freeflight.overbyindustries.space" },
+  {
+    label: "Mars Farming",
+    href: "https://mars-farming.overbyindustries.space",
+  },
 ];
 
 export default function NavBar() {

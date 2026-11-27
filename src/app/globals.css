@@ -278,6 +278,11 @@ body {
   z-index: 999;
   flex-direction: column;
   gap: 4px;
+  /* the list is taller than many screens: it scrolls inside itself, so the last links can be reached */
+  max-height: calc(100vh - 60px);
+  max-height: calc(100dvh - 60px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .mobile-menu.open {
   display: flex;
@@ -318,7 +323,8 @@ body {
   padding: 8px 0;
 }
 
-@media (max-width: 900px) {
+/* below this width the links and Contact no longer fit on one line, so the menu button takes over */
+@media (max-width: 1220px) {
   .nav { padding: 0 24px; }
   .nav-links,
   .nav-cta { display: none; }

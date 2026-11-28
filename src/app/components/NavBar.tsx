@@ -8,7 +8,10 @@ const CONTACT_HREF =
   "mailto:founder@overbyindustries.space?subject=Overby%20Industries%20Services%20Inquiry&body=Hello,%0A%0AI'm%20interested%20in%20investing%20in%20your%20space%20debris%20reclamation%20services.";
 
 type SubLink = { label: string; href: string };
-type NavItem = { label: string; href: string; links?: SubLink[] };
+// A plain link, or a group of links. A group with an href also has a page of its own; without one its name only opens the list.
+type NavItem =
+  | { label: string; href: string; links?: undefined }
+  | { label: string; href?: string; links: SubLink[] };
 
 const NAV_ITEMS: NavItem[] = [
   {
@@ -43,10 +46,23 @@ const NAV_ITEMS: NavItem[] = [
   },
   { label: "White Papers", href: "/whitepapers" },
   { label: "Gravastar Project", href: "/the-gravastar-project" },
-  { label: "FreeFlight", href: "https://freeflight.overbyindustries.space" },
   {
-    label: "Mars Farming",
-    href: "https://mars-farming.overbyindustries.space",
+    // the sites on their own subdomains
+    label: "Apps",
+    links: [
+      {
+        label: "FreeFlight",
+        href: "https://freeflight.overbyindustries.space",
+      },
+      {
+        label: "Mars Farming",
+        href: "https://mars-farming.overbyindustries.space",
+      },
+      {
+        label: "Station Farming",
+        href: "https://station-farming.overbyindustries.space",
+      },
+    ],
   },
 ];
 
@@ -117,26 +133,50 @@ export default function NavBar() {
         </Link>
 
         <ul className="nav-links" ref={navLinksRef}>
-          {NAV_ITEMS.map((item) =>
-            item.links && item.links.length > 0 ? (
-              <li key={item.href} className="nav-item-dropdown">
-                <span className="nav-item-group">
+          {NAV_ITEMS.map((item) => {
+            if (!item.links) {
+              return (
+                <li key={item.label}>
                   <Link href={item.href}>{item.label}</Link>
-                  <button
-                    type="button"
-                    className={`nav-caret${openDropdown === item.href ? " open" : ""}`}
-                    aria-expanded={openDropdown === item.href}
-                    aria-label={`${item.label} submenu`}
-                    onClick={() =>
-                      setOpenDropdown(
-                        openDropdown === item.href ? null : item.href
-                      )
-                    }
-                  >
-                    ▾
-                  </button>
+                </li>
+              );
+            }
+            const open = openDropdown === item.label;
+            const toggle = () => setOpenDropdown(open ? null : item.label);
+            return (
+              <li key={item.label} className="nav-item-dropdown">
+                <span className="nav-item-group">
+                  {item.href ? (
+                    <>
+                      <Link href={item.href}>{item.label}</Link>
+                      <button
+                        type="button"
+                        className={`nav-caret${open ? " open" : ""}`}
+                        aria-expanded={open}
+                        aria-label={`${item.label} submenu`}
+                        onClick={toggle}
+                      >
+                        ▾
+                      </button>
+                    </>
+                  ) : (
+                    <button
+                      type="button"
+                      className="nav-group-toggle"
+                      aria-expanded={open}
+                      onClick={toggle}
+                    >
+                      {item.label}
+                      <span
+                        className={`nav-caret${open ? " open" : ""}`}
+                        aria-hidden="true"
+                      >
+                        ▾
+                      </span>
+                    </button>
+                  )}
                 </span>
-                {openDropdown === item.href && (
+                {open && (
                   <ul className="nav-dropdown">
                     {item.links.map((sub) => (
                       <li key={sub.href}>
@@ -151,12 +191,8 @@ export default function NavBar() {
                   </ul>
                 )}
               </li>
-            ) : (
-              <li key={item.href}>
-                <Link href={item.href}>{item.label}</Link>
-              </li>
-            )
-          )}
+            );
+          })}
         </ul>
 
         <a className="nav-cta" href={CONTACT_HREF}>
@@ -178,11 +214,15 @@ export default function NavBar() {
 
       <nav className={`mobile-menu${menuOpen ? " open" : ""}`}>
         {NAV_ITEMS.map((item) => (
-          <div key={item.href} className="mobile-menu-group">
-            <Link href={item.href} onClick={() => setMenuOpen(false)}>
-              {item.label}
-            </Link>
-            {item.links && item.links.length > 0 && (
+          <div key={item.label} className="mobile-menu-group">
+            {item.href ? (
+              <Link href={item.href} onClick={() => setMenuOpen(false)}>
+                {item.label}
+              </Link>
+            ) : (
+              <span className="mobile-menu-heading">{item.label}</span>
+            )}
+            {item.links && (
               <div className="mobile-submenu">
                 {item.links.map((sub) => (
                   <Link

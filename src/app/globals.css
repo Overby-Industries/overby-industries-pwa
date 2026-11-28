@@ -206,6 +206,26 @@ body {
   transform: rotate(180deg);
   color: var(--ink);
 }
+/* the name of a group that has no page of its own: it opens the list, and looks like the links */
+.nav-group-toggle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  background: none;
+  border: none;
+  font-family: var(--sans);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.nav-group-toggle:hover {
+  color: var(--ink);
+}
 .nav-dropdown {
   position: absolute;
   top: calc(100% + 16px);
@@ -287,7 +307,8 @@ body {
 .mobile-menu.open {
   display: flex;
 }
-.mobile-menu a {
+.mobile-menu a,
+.mobile-menu-heading {
   font-family: var(--sans);
   font-size: 10px;
   letter-spacing: 0.2em;
@@ -300,7 +321,8 @@ body {
 .mobile-menu a:last-child {
   border-bottom: none;
 }
-.mobile-menu-group > a {
+.mobile-menu-group > a,
+.mobile-menu-group > .mobile-menu-heading {
   border-bottom: none;
   padding-bottom: 4px;
 }
@@ -324,7 +346,7 @@ body {
 }
 
 /* below this width the links and Contact no longer fit on one line, so the menu button takes over */
-@media (max-width: 1220px) {
+@media (max-width: 1100px) {
   .nav { padding: 0 24px; }
   .nav-links,
   .nav-cta { display: none; }

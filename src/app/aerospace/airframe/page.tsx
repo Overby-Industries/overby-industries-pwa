@@ -65,14 +65,14 @@ export default function AirframePage() {
 
         {[
           {
-            src: "/helga-top.png",
+            src: "/helga-v5-plan.png",
             alt: "Project Helga — planform view",
             label: "Fig. 05 — Planform View",
             caption:
               "The top-down planform view shows the double-delta wing sweep in full, illustrating how the cranked leading edge blends continuously into the fuselage without a discrete wing-root junction.",
           },
           {
-            src: "/project-helga.png",
+            src: "/helga-v5-perspective.png",
             alt: "Project Helga — three-quarter perspective view",
             label: "Fig. 06 — Three-Quarter Perspective",
             caption:
@@ -149,7 +149,7 @@ export default function AirframePage() {
       {/* ── CTA ── */}
       <div className="fade-up" style={{ paddingTop: 40, borderTop: "1px solid var(--rule)", maxWidth: 960, display: "flex", gap: 16, flexWrap: "wrap" }}>
         <a href="/aerospace/flight-controls" className="btn btn-ghost">← Flight Controls</a>
-        <a href="/aerospace/propulsion" className="btn btn-primary">Propulsion Architecture →</a>
+        <a href="/aerospace/analysis" className="btn btn-primary">Slow-Speed Analysis →</a>
       </div>
 
     </section>

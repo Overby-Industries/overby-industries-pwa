@@ -22,6 +22,7 @@ const NAV_ITEMS: NavItem[] = [
       { label: "Operating Systems", href: "/aerospace/operating-systems" },
       { label: "Flight Controls", href: "/aerospace/flight-controls" },
       { label: "Airframe", href: "/aerospace/airframe" },
+      { label: "Analysis", href: "/aerospace/analysis" },
     ],
   },
   {

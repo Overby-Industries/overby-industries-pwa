@@ -27,28 +27,28 @@ export default function AerospacePage() {
 
   const views = [
     {
-      src: "/helga-v5-perspective.png",
+      src: "/helga-livery-perspective.png",
       alt: "Project Helga — perspective view",
       label: "Fig. 01 — Perspective",
       caption:
         "The blended wing lifting body configuration integrates the fuselage and wing into a single continuous aerodynamic surface. This eliminates parasitic drag at the fuselage-wing junction and maximises internal volume for payload, propellant, and ionic liquid thermal management systems.",
     },
     {
-      src: "/helga-v5-plan.png",
+      src: "/helga-livery-plan.png",
       alt: "Project Helga — top view",
       label: "Fig. 02 — Plan View",
       caption:
         "The double-delta planform provides high lift-to-drag ratios across the full speed envelope from subsonic approach to hypersonic cruise. The cranked leading edge delays flow separation at high angles of attack, preserving control authority during reentry and low-speed landing approach.",
     },
     {
-      src: "/helga-v5-profile.png",
+      src: "/helga-livery-profile.png",
       alt: "Project Helga — port side view",
       label: "Fig. 03 — Port Profile",
       caption:
         "The shallow camber line and slight dihedral are visible in profile. Dihedral provides passive roll stability without requiring active control surface deflection, reducing actuator workload during hypersonic cruise where control surface heating is a primary design constraint.",
     },
     {
-      src: "/helga-v5-front.png",
+      src: "/helga-livery-front.png",
       alt: "Project Helga — front view",
       label: "Fig. 04 — Front Elevation",
       caption:

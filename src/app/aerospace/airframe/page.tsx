@@ -65,14 +65,14 @@ export default function AirframePage() {
 
         {[
           {
-            src: "/helga-v5-plan.png",
+            src: "/helga-livery-plan.png",
             alt: "Project Helga — planform view",
             label: "Fig. 05 — Planform View",
             caption:
               "The top-down planform view shows the double-delta wing sweep in full, illustrating how the cranked leading edge blends continuously into the fuselage without a discrete wing-root junction.",
           },
           {
-            src: "/helga-v5-perspective.png",
+            src: "/helga-livery-perspective.png",
             alt: "Project Helga — three-quarter perspective view",
             label: "Fig. 06 — Three-Quarter Perspective",
             caption:
